@@ -21,12 +21,15 @@ let package = Package(
             name: "StableDiffusion", type: .static, targets: ["StableDiffusion"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/muyouming/mlx-swift.git", branch: "static-linking")),
+        // ✅ 修复1: 删除多余的右括号
+        // ✅ 修复2: 使用.branch()格式
+        .package(url: "https://github.com/muyouming/mlx-swift.git", .branch("static-linking")),
         .package(
             url: "https://github.com/huggingface/swift-transformers",
             .upToNextMinor(from: "1.1.0")
         ),
-        .package(url: "https://github.com/1024jp/GzipSwift", "6.0.1" ... "6.0.1"),  // Only needed by MLXMNIST
+        // ✅ 修复3: 使用from而不是range
+        .package(url: "https://github.com/1024jp/GzipSwift", from: "6.0.1"),
     ],
     targets: [
         .target(
